@@ -241,10 +241,10 @@ func _generate_piece_moves(square: int, piece: String, moves: Array[Dictionary])
 			if row == start_row and board[double_row * 8 + col] == ".":
 				moves.append({"from": square, "to": double_row * 8 + col})
 		for file_delta in [-1, 1]:
-			var capture_col := col + file_delta
+			var capture_col: int = col + int(file_delta)
 			if not _inside(next_row, capture_col):
 				continue
-			var target := next_row * 8 + capture_col
+			var target: int = next_row * 8 + capture_col
 			if board[target] != "." and _is_white_piece(board[target]) != white:
 				_add_pawn_move(square, target, moves, white)
 			elif target == en_passant:
@@ -288,10 +288,10 @@ func _add_sliding_moves(from_square: int, directions: Array, moves: Array[Dictio
 	var row := int(from_square / 8)
 	var col := from_square % 8
 	for direction in directions:
-		var target_row := row + direction.y
-		var target_col := col + direction.x
+		var target_row: int = row + int(direction.y)
+		var target_col: int = col + int(direction.x)
 		while _inside(target_row, target_col):
-			var target := target_row * 8 + target_col
+			var target: int = target_row * 8 + target_col
 			if board[target] == ".":
 				moves.append({"from": from_square, "to": target})
 			else:

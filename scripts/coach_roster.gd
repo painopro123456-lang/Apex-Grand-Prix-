@@ -38,7 +38,7 @@ const ORIGINAL_FRAMES := [
 
 
 static func feedback_line(coach_index: int, grade: String, san: String, loss: int) -> String:
-	var framing := ORIGINAL_FRAMES[clampi(coach_index, 0, ORIGINAL_FRAMES.size() - 1)]
+	var framing: String = ORIGINAL_FRAMES[clampi(coach_index, 0, ORIGINAL_FRAMES.size() - 1)]
 	match grade:
 		"BRILLIANT":
 			return framing + "%s is a bold find. The follow-up matters, so check what your opponent can capture next." % san
