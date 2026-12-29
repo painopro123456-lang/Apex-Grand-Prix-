@@ -1,4 +1,4 @@
-name: Godot validation
+name: Coach Chess validation
 
 on:
   push:
@@ -56,40 +56,40 @@ jobs:
             exit 1
           fi
 
-      - name: Test barrier crashes, damage and retirement
+      - name: Test chess rules and endgames
         shell: bash
         run: |
           set -o pipefail
-          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --path . --script res://tests/crash_collision_smoke.gd 2>&1 | tee /tmp/godot-crash.log
-          if grep -E "SCRIPT ERROR:|Parse Error:|Compile Error:|ERROR:" /tmp/godot-crash.log; then
-            echo "Crash collision test reported script or runtime errors."
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --path . --script res://tests/chess_rules_smoke.gd 2>&1 | tee /tmp/godot-rules.log
+          if grep -E "SCRIPT ERROR:|Parse Error:|Compile Error:|ERROR:" /tmp/godot-rules.log; then
+            echo "Chess rules test reported script or runtime errors."
             exit 1
           fi
-          grep -q "CRASH SMOKE PASS" /tmp/godot-crash.log
+          grep -q "CHESS RULES PASS" /tmp/godot-rules.log
 
-      - name: Test race start and player acceleration
+      - name: Test player and coach game loop
         shell: bash
         run: |
           set -o pipefail
-          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --path . --script res://tests/gameplay_smoke.gd 2>&1 | tee /tmp/godot-gameplay.log
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --path . --script res://tests/chess_gameplay_smoke.gd 2>&1 | tee /tmp/godot-gameplay.log
           if grep -E "SCRIPT ERROR:|Parse Error:|Compile Error:|ERROR:" /tmp/godot-gameplay.log; then
-            echo "Gameplay smoke test reported script or runtime errors."
+            echo "Chess gameplay test reported script or runtime errors."
             exit 1
           fi
-          grep -q "GAMEPLAY SMOKE PASS" /tmp/godot-gameplay.log
+          grep -q "CHESS GAMEPLAY PASS" /tmp/godot-gameplay.log
 
-      - name: Capture real gameplay screenshot
+      - name: Capture chessboard screenshot
         shell: bash
         run: |
           set -o pipefail
-          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --path . --script res://tests/capture_gameplay.gd 2>&1 | tee /tmp/godot-screenshot.log
-          test -s /tmp/apex-gameplay.png
-          grep -q "GAMEPLAY SCREENSHOT SAVED" /tmp/godot-screenshot.log
+          xvfb-run -a env LIBGL_ALWAYS_SOFTWARE=1 godot --rendering-method gl_compatibility --rendering-driver opengl3 --audio-driver Dummy --path . --script res://tests/capture_chess.gd 2>&1 | tee /tmp/godot-screenshot.log
+          test -s /tmp/coach-chess.png
+          grep -q "COACH CHESS SCREENSHOT SAVED" /tmp/godot-screenshot.log
 
       - name: Upload gameplay screenshot
         uses: actions/upload-artifact@v4
         with:
-          name: Apex-Grand-Prix-Gameplay-Screenshot
-          path: /tmp/apex-gameplay.png
+          name: Coach-Chess-Gameplay-Screenshot
+          path: /tmp/coach-chess.png
           if-no-files-found: error
           retention-days: 14

@@ -1,4 +1,4 @@
-name: Windows EXE build
+name: Coach Chess Windows EXE build
 
 on:
   push:
@@ -61,26 +61,26 @@ jobs:
         run: |
           mkdir -p build
           set +e
-          godot --headless --path . --export-release "Windows Desktop" "build/Apex-Grand-Prix.exe" 2>&1 | tee /tmp/godot-export.log
+          godot --headless --path . --export-release "Windows Desktop" "build/Coach-Chess.exe" 2>&1 | tee /tmp/godot-export.log
           export_status=${PIPESTATUS[0]}
           set -e
 
           # Godot 4.3 can segfault during shutdown on hosted Linux runners
           # after it has already written the complete embedded-PCK executable.
           # Only tolerate that shutdown crash when a substantial EXE exists.
-          if [ "$export_status" -ne 0 ] && [ ! -s "build/Apex-Grand-Prix.exe" ]; then
+          if [ "$export_status" -ne 0 ] && [ ! -s "build/Coach-Chess.exe" ]; then
             echo "Godot export failed before producing the Windows executable (exit $export_status)."
             exit "$export_status"
           fi
 
-          test -s "build/Apex-Grand-Prix.exe"
-          size=$(stat -c%s "build/Apex-Grand-Prix.exe")
+          test -s "build/Coach-Chess.exe"
+          size=$(stat -c%s "build/Coach-Chess.exe")
           echo "Windows executable size: $size bytes"
           if [ "$size" -lt 1000000 ]; then
             echo "Exported EXE is unexpectedly small."
             exit 1
           fi
-          file "build/Apex-Grand-Prix.exe"
+          file "build/Coach-Chess.exe"
           if [ "$export_status" -ne 0 ]; then
             echo "Godot exited $export_status after writing the EXE; artifact will be uploaded for verification."
           fi
@@ -88,8 +88,8 @@ jobs:
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
-          name: Apex-Grand-Prix-Windows-x64-EXE
-          path: build/Apex-Grand-Prix.exe
+          name: Coach-Chess-Windows-x64-EXE
+          path: build/Coach-Chess.exe
           if-no-files-found: error
           retention-days: 30
 
@@ -97,11 +97,11 @@ jobs:
         if: github.event_name != 'pull_request'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apex-build-${{ github.run_number }}
-          name: Apex Grand Prix Windows Build ${{ github.run_number }}
+          tag_name: coach-chess-build-${{ github.run_number }}
+          name: Coach Chess Windows Build ${{ github.run_number }}
           body: |
-            Automated Windows x64 export of the current Apex Grand Prix prototype.
-            This is a development build, not a finished or production-certified release.
+            Automated Windows x64 export of the current Coach Chess project.
+            The built-in engine is designed for practice, not tournament-grade analysis.
           prerelease: true
-          files: build/Apex-Grand-Prix.exe
+          files: build/Coach-Chess.exe
           fail_on_unmatched_files: true

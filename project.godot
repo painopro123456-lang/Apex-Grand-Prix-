@@ -1,25 +1,22 @@
-; Engine configuration file.
-; Apex Grand Prix - early racing simulator foundation.
+; Godot project configuration.
+; Coach Chess - offline chess and coaching practice.
 
 config_version=5
 
 [application]
-config/name="Apex Grand Prix"
+config/name="Coach Chess"
 run/main_scene="res://scenes/main.tscn"
-config/features=PackedStringArray("4.3", "Forward Plus")
+config/features=PackedStringArray("4.3", "GL Compatibility")
 
 [display]
 window/size/viewport_width=1600
 window/size/viewport_height=900
-window/size/window_width_override=1280
-window/size/window_height_override=720
+window/size/window_width_override=1600
+window/size/window_height_override=900
 window/stretch/mode="canvas_items"
 
 [rendering]
-renderer/rendering_method="forward_plus"
-renderer/rendering_method.mobile="mobile"
+renderer/rendering_method="gl_compatibility"
 textures/default_filters/use_nearest_mipmap_filter=false
-textures/default_filters/anisotropic_filtering_level=4
-anti_aliasing/quality/msaa_3d=2
-lights_and_shadows/directional_shadow/size=4096
-environment/defaults/default_clear_color=Color(0.035, 0.045, 0.065, 1)
+anti_aliasing/quality/msaa_2d=1
+environment/defaults/default_clear_color=Color(0.047, 0.075, 0.082, 1)
