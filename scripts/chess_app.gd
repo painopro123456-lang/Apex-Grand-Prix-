@@ -12,7 +12,7 @@ const GOLD := Color("e2bd70")
 const PIECE_GLYPHS := {"P": "♙", "N": "♘", "B": "♗", "R": "♖", "Q": "♕", "K": "♔", "p": "♟", "n": "♞", "b": "♝", "r": "♜", "q": "♛", "k": "♚"}
 const SETTINGS_PATH := "user://coach_chess.cfg"
 
-var core: ChessCore
+var core
 var board_grid: GridContainer
 var board_buttons: Array[Button] = []
 var page_root: Control
@@ -277,7 +277,7 @@ func _build_play_page() -> void:
 
 
 func _on_square_clicked(square: int) -> void:
-	var state := core.game_status()
+	var state: String = core.game_status()
 	if _waiting_for_coach or state.begins_with("WHITE WINS") or state.begins_with("BLACK WINS") or state.begins_with("DRAW"):
 		return
 	if not core.white_to_move:
@@ -285,8 +285,8 @@ func _on_square_clicked(square: int) -> void:
 	if _selected_square >= 0:
 		for move in _selected_moves:
 			if int(move["to"]) == square:
-				var san := core.move_to_notation(move)
-				var feedback := core.evaluate_move_quality(move)
+				var san: String = core.move_to_notation(move)
+				var feedback: Dictionary = core.evaluate_move_quality(move)
 				core.make_move(move, str(feedback["grade"]))
 				_last_move = {"from": int(move["from"]), "to": int(move["to"])}
 				_selected_square = -1
@@ -317,12 +317,12 @@ func _play_coach_move() -> void:
 	if generation != _game_generation or not is_instance_valid(core) or core.white_to_move:
 		_waiting_for_coach = false
 		return
-	var move := core.choose_move(_coach_level)
+	var move: Dictionary = core.choose_move(_coach_level)
 	if move.is_empty():
 		_waiting_for_coach = false
 		_update_status()
 		return
-	var san := core.move_to_notation(move)
+	var san: String = core.move_to_notation(move)
 	core.make_move(move, "COACH")
 	_last_move = {"from": int(move["from"]), "to": int(move["to"])}
 	_waiting_for_coach = false
@@ -344,7 +344,7 @@ func _refresh_board() -> void:
 		var button := board_buttons[square]
 		if button == null:
 			continue
-		var piece := core.piece_at(square)
+		var piece: String = core.piece_at(square)
 		button.text = str(PIECE_GLYPHS.get(piece, ""))
 		var row := int(square / 8)
 		var col := square % 8
@@ -377,7 +377,7 @@ func _refresh_board() -> void:
 
 
 func _update_status() -> void:
-	var state := core.game_status()
+	var state: String = core.game_status()
 	if turn_label != null:
 		if state.begins_with("WHITE WINS") or state.begins_with("BLACK WINS") or state.begins_with("DRAW"):
 			turn_label.text = state
